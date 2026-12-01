@@ -1761,3 +1761,57 @@ class TestOneshotLintRepairLoop:
             assert result.startswith("LINT_RETRY_")
             assert not result.startswith("ONESHOT")
             assert not result.startswith("INVALID")
+
+    # --- summary-only reasoning (amazon/ergo-1.0 on Bedrock) -------------
+
+    _SUMMARY = "**Testing word groupings.**\n\n<!-- -->The puzzle's groups remain uncertain."
+
+    def _summary_only(self, content="", **kwargs):
+        """Ergo's shape: `reasoning` is a summary of encrypted reasoning, never
+        the answer; a run-away completion leaves `content` empty."""
+        resp = make_response(content, **kwargs)
+        resp["choices"][0]["message"].update({
+            "reasoning": self._SUMMARY,
+            "reasoning_details": [
+                {"type": "reasoning.summary", "summary": self._SUMMARY},
+                {"type": "reasoning.encrypted", "data": "rsn_x"},
+            ],
+        })
+        return resp
+
+    def test_truncated_summary_only_response_logs_why_it_is_empty(self, run_exchange):
+        truncated = self._summary_only(completion_tokens=131072, finish_reason="length",
+                                       native_finish_reason="max_output_tokens")
+        cap = self._run(run_exchange, [truncated, make_response(self._ANSWER_ONLY)])
+
+        first = cap.exchanges[0]
+        assert first["result"] == "LINT_RETRY_answer.missing_tag"
+        assert first["response"].startswith(
+            "[No content returned: finish_reason=length (max_output_tokens), "
+            "131,072 completion tokens; reasoning hit the output token limit")
+        assert "Reasoning summary: **Testing word groupings.**" in first["response"]
+        # The log viewer renders model_completion.response_text.
+        assert cap.completions[0]["response_text"] == first["response"]
+        assert cap.summary["total_score"] == 3  # no <traps>: base score only
+
+    def test_summary_is_not_replayed_as_the_assistant_turn(self, run_exchange):
+        truncated = self._summary_only(finish_reason="length")
+        cap = self._run(run_exchange, [truncated, make_response(self._ANSWER_ONLY)])
+
+        transcript = cap.chat.call_args_list[-1].args[0]
+        assert transcript[2] == {"role": "assistant", "content": core_mod._EMPTY_TURN}
+
+    def test_summary_only_reasoning_does_not_replace_real_content(self, run_exchange):
+        cap = self._run(run_exchange, [self._summary_only(self._ANSWER_ONLY)])
+
+        assert cap.exchanges[0]["response"] == self._ANSWER_ONLY
+        assert cap.summary["total_score"] == 3  # no <traps>: base score only
+
+    def test_plain_reasoning_fallback_still_used(self, run_exchange):
+        """Models whose `reasoning` is real text keep the old fallback."""
+        resp = make_response("")
+        resp["choices"][0]["message"]["reasoning"] = self._ANSWER_ONLY
+        cap = self._run(run_exchange, [resp])
+
+        assert cap.exchanges[0]["response"] == self._ANSWER_ONLY
+        assert cap.summary["total_score"] == 3  # no <traps>: base score only

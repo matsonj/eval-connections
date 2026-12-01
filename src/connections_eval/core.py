@@ -256,6 +256,42 @@ class _PromptParts:
     words_format: Optional[str] = None
 
 
+# Assistant turn replayed when a completion returned no content: providers can
+# reject an empty assistant message, and the model should be told nothing came back.
+_EMPTY_TURN = "[The previous response ended before producing any output.]"
+
+
+def _reasoning_is_summary_only(message: Dict) -> bool:
+    """True when the message's reasoning is a provider summary, not reasoning text.
+
+    OpenRouter's `reasoning_details` types each part: `reasoning.text` is real
+    reasoning, `reasoning.summary` / `reasoning.encrypted` are not. A summary-only
+    message carries no answer in `reasoning`, so it must not stand in for content.
+    """
+    details = message.get("reasoning_details") or []
+    types = {d.get("type") for d in details if isinstance(d, dict)}
+    return "reasoning.summary" in types and "reasoning.text" not in types
+
+
+def _empty_response_note(response: Dict) -> str:
+    """Log text for a completion that returned no content, saying why."""
+    choice = response["choices"][0]
+    finish = choice.get("finish_reason")
+    native = choice.get("native_finish_reason")
+    tokens = (response.get("usage") or {}).get("completion_tokens")
+    reason = f"finish_reason={finish}" + (f" ({native})" if native and native != finish else "")
+    note = f"[No content returned: {reason}"
+    if tokens is not None:
+        note += f", {tokens:,} completion tokens"
+    if finish == "length":
+        note += "; reasoning hit the output token limit before an answer was written"
+    note += "]"
+    summary = (choice.get("message") or {}).get("reasoning")
+    if summary and _reasoning_is_summary_only(choice.get("message") or {}):
+        note += f"\n\nReasoning summary: {summary.strip()}"
+    return note
+
+
 def _split_prompt_template(template: str) -> _PromptParts:
     """Split a prompt template on its <system>, <user> and <puzzle> tags.
 
@@ -761,7 +797,13 @@ class ConnectionsGame:
             if finish_reason == "length":
                 self.logger.error("Response truncated due to token limit!")
 
-            if "reasoning" in message:
+            if _reasoning_is_summary_only(message):
+                # e.g. amazon/ergo-1.0 on Bedrock: `reasoning` holds only a
+                # "**Heading**<!-- -->" summary of the hidden (encrypted)
+                # reasoning, never the answer. Using it as content made a
+                # truncated completion look like a malformed response.
+                self.logger.info("Reasoning is a summary only; leaving content empty")
+            elif "reasoning" in message:
                 self.logger.info("Found reasoning field, using it as content")
                 content = message["reasoning"]
             elif "extended_thinking" in message:
@@ -933,7 +975,9 @@ class ConnectionsGame:
             "puzzle_id": puzzle.id,
             "guess_index": guess_index,
             "request": messages[-1]["content"],
-            "response": content,
+            # Logged (and shown in the log viewer) text only: an empty
+            # completion says why it is empty instead of rendering blank.
+            "response": content or _empty_response_note(response),
             "thinking": structured_response.get('thinking', ''),
             "guess": (structured_response.get('guess', '') if verdict.guess_text is None
                       else verdict.guess_text),
@@ -1003,7 +1047,7 @@ class ConnectionsGame:
                 break
 
             # Append response and result to conversation
-            messages.append({"role": "assistant", "content": exchange.content})
+            messages.append({"role": "assistant", "content": exchange.content or _EMPTY_TURN})
             if not state.finished:
                 messages.append({"role": "user", "content": exchange.verdict.result})
 
@@ -1297,7 +1341,9 @@ class ConnectionsGame:
                 # This is a genuine continuation. Keep the entire assistant
                 # completion so a reasoning model can finish its own analysis,
                 # and so cacheable conversation prefixes remain intact.
-                messages.append({"role": "assistant", "content": exchange.content})
+                # An empty assistant turn can be rejected by providers; say
+                # plainly that nothing came back.
+                messages.append({"role": "assistant", "content": exchange.content or _EMPTY_TURN})
                 messages.append({"role": "user", "content": feedback})
             else:
                 # Segment repairs do not need the generation that led to an
