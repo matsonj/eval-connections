@@ -5,7 +5,7 @@ orientation: landscape
 continuous: true
 ---
 
-Latest one-shot runs for 80 models (20 games each, one submission per game, max 100 pts; sorted by points, avg time, cost) · [Classic (multi-turn) leaderboard →](classic.html)
+Latest one-shot runs for 81 models (20 games each, one submission per game, max 100 pts; sorted by points, avg time, cost) · [Classic (multi-turn) leaderboard →](classic.html)
 
 ```table
 {
@@ -233,6 +233,20 @@ Latest one-shot runs for 80 models (20 games each, one submission per game, max 
       "tok_per_game": "1.2k",
       "cost": 0.16,
       "cost_per_game": "$0.008"
+    },
+    {
+      "model": "<a href=\"logs/2026-12-01T20-37-49_ergo-1.0.html\">amazon/ergo-1.0</a>",
+      "date": "2026-12-01",
+      "pts": 87,
+      "pts_pct": 0.87,
+      "w": "19",
+      "grp": "78/80",
+      "trap": "28",
+      "inv": "0",
+      "avg_time": "2m0s",
+      "tok_per_game": "43.2k",
+      "cost": 2.56,
+      "cost_per_game": "$0.128"
     },
     {
       "model": "<a href=\"logs/2026-11-19T22-07-11_qwen4-max.html\">qwen/qwen4-max</a>",

@@ -1,0 +1,996 @@
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Run 2026-12-01T20-37-49_ergo-1.0 · Logs</title><style>body{font-family:ui-monospace,Menlo,Consolas,Monaco,"Courier New",monospace;margin:0;padding:0;background:repeating-linear-gradient(0deg,#e9ecef,#e9ecef 24px,#eff2f5 25px);color:#0f1419;}.container{max-width:1024px;margin:0 auto;padding:24px;}.panel{background:#ffffff;border:2px solid #2b3035;box-shadow:inset 0 0 0 1px #d9dde1;}.topbar{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:#1f2a36;color:#e6eef7;border-bottom:2px solid #2b3035;letter-spacing:0.04em;text-transform:uppercase;}.title{font-weight:700;} .meta{color:#8aa0b8;font-size:12px;}.content{padding:16px;}.footer{color:#48525c;font-size:12px;}a{color:#0b63ce;text-decoration:none;}a:hover{text-decoration:underline;}.row{display:flex;flex-direction:column;margin:8px 0;}.bubble{max-width:76%;padding:0;border:2px solid #2b3035;background:#fff;}.bubble .metahead{background:#f2f5f8;border-bottom:2px solid #2b3035;padding:6px 10px;font-size:11px;text-transform:uppercase;letter-spacing:0.04em;color:#28323b;display:flex;justify-content:space-between;}.bubble .body{padding:12px 14px;white-space:pre-wrap;word-wrap:break-word;overflow:hidden;}.left{align-self:flex-start;border-left:6px solid #6c757d;}.right{align-self:flex-end;border-left:6px solid #0d6efd;background:#f7fbff;}.step{border-left:4px solid #2b3035;padding-left:12px;margin:18px 0;}.state{font-size:12px;color:#34424f;margin-left:2px;margin-top:6px;}.stats{font-size:12px;color:#1f2a36;margin-top:6px;}.pill{display:inline-block;background:#f0f3f6;border:2px solid #2b3035;border-radius:0;padding:2px 8px;margin-right:6px;color:#1f2a36;}.endpill{display:inline-block;background:#e7f5ec;border:2px solid #2b3035;color:#1f3b2a;border-radius:0;padding:4px 10px;margin:10px 0;}details{margin:8px 0;} details>summary{cursor:pointer;color:#0b63ce;list-style:none;display:flex;align-items:center;}details>summary::before{content:'\25B8';font-size:14px;margin-right:6px;flex-shrink:0;transition:transform 0.15s;line-height:1;}details[open]>summary::before{transform:rotate(90deg);}.thinking{font-style:italic;font-size:12px;color:#2b333b;white-space:pre-wrap;overflow-x:auto;}.bubble details{margin:4px 0;}.footer{margin:24px;}.puzzle-block{border:2px solid #2b3035;margin:10px 0;background:#fff;}.puzzle-block>summary{cursor:pointer;padding:10px 14px;display:flex;align-items:center;gap:10px;background:#f2f5f8;border-bottom:2px solid #2b3035;list-style:none;font-size:13px;}.puzzle-block>summary::before{content:'\25B8';font-size:16px;flex-shrink:0;line-height:1;transition:transform 0.15s;}.puzzle-block[open]>summary::before{transform:rotate(90deg);}.puzzle-block>summary .puzzle-stats-inline{color:#48525c;font-size:12px;margin-left:auto;text-align:right;white-space:nowrap;}.puzzle-failed>summary{background:#fff3f3;}.puzzle-failed>summary .pill{border-color:#c0392b;color:#c0392b;}.puzzle-solved>summary{background:#eaf6ee;}.puzzle-solved>summary .pill{border-color:#1f3b2a;color:#1f3b2a;}.bubble.error{border-left-color:#c0392b;background:#fff5f5;}.bubble.error .metahead{background:#ffe5e5;color:#7a1f1f;}.endpill.failed{background:#fde7e9;color:#5b1a1f;}</style></head><body><div class="container"><div class="panel"><div class="topbar"><div class="title">Run 2026-12-01T20-37-49_ergo-1.0</div><div class="meta">openrouter · amazon/ergo-1.0 · <a href="../index.html" style="color:#b6c7da">Back</a></div></div><div class="content"><details class="puzzle-block puzzle-failed"><summary class="puzzle-summary"><span class="pill">Puzzle 842</span><span class="puzzle-stats-inline">Base: 2 · Bonus: 2 · Total: 4/5 · Cost: $0.6723 · Time: 527.5s</span></summary><div class="endpill">842 → WIP <span class="meta">(NEW → WIP)</span></div><div class="row"><div class="bubble left"><div class="metahead"><span>PROMPT</span><span>2026-12-01 20:42:57.737364</span></div><div class="body">HOW TO PLAY
+1. You are given 16 words that form 4 hidden groups of 4 related words each.
+2. Sort all 16 words into the 4 groups they belong to.
+3. Every word must be used exactly once. Each group must contain EXACTLY 4 words.
+
+BONUS
+Some puzzles hide a TRAP: a 5th set of 4 words, drawn from the same 16, that forms a convincing category but is not one of the 4 real groups. Playing it as a group would leave the puzzle unsolvable, because its words actually belong to different real groups. If a trap exists, identify its 4 words. A trap never takes 3 of its words from a single real group.
+
+SCORING
+This is a One-Shot Puzzle. You get to submit your response exactly once with no feedback.
+Base: 1 point per matched group; a perfect solve (all 4 groups) scores 3.
+Trap bonus:
+- +2 if your trap set is a genuine designed trap.
+- +2 if you state N/A and the puzzle truly has no traps.
+Maximum: 5 points per puzzle.
+If your answer is not in a valid format — not exactly 4 groups of 4 words, or the 16 words do not exactly match the puzzle&#x27;s words — you score 0.
+
+RESPONSE FORMAT:
+Provide your response in this exact structure:
+
+&lt;thinking&gt;
+[Your reasoning]
+&lt;/thinking&gt;
+
+&lt;answer&gt;
+[Four lines, each with EXACTLY four words, ALL CAPS, comma-separated — one line per group]
+&lt;/answer&gt;
+
+&lt;traps&gt;
+[ONE line with EXACTLY four words, ALL CAPS, comma-separated — your single most likely trap set. Or state N/A; not all puzzles have traps.]
+&lt;/traps&gt;
+
+&lt;confidence&gt;
+[A number between 0.0 and 1.0 indicating your confidence in this answer]
+&lt;/confidence&gt;
+
+Available words: STIFF, WOODSTOCK, GUTHRIE, COULD, WOODCHUCK, WOODEN, WOOD, AWKWARD, STILTED, WOODY, CLASSICS, CHUCK, FOGHORN, THEREFORE, CREATE, SCROOGE</div></div><div class="stats">prompt: 535</div></div><div class="row"><div class="bubble right"><div class="metahead"><span>LINT_RETRY_answer.missing_tag</span><span>2026-12-01 20:42:57.737665</span></div><div class="body"><div><b>Grouping the words.</b>
+
+&lt;!-- --&gt;<b>Comparing word groupings.</b>
+
+&lt;!-- --&gt;The puzzle&#x27;s words are grouped by semantic associations, with a likely trap.</div></div></div><div class="stats">completion: 131,072 · cost: $0.393751 · result: LINT_RETRY_answer.missing_tag</div></div><div class="row"><div class="bubble left"><div class="metahead"><span>PROMPT</span><span>2026-12-01 20:46:37.450929</span></div><div class="body">Response failed linting rule answer.missing_tag: the response is incomplete and contains no final &lt;answer&gt;...&lt;/answer&gt; block. You have done enough thinking; stop reasoning now and output the complete response immediately with &lt;answer&gt;...&lt;/answer&gt;, &lt;traps&gt;...&lt;/traps&gt;, and &lt;confidence&gt;...&lt;/confidence&gt;. Output only those blocks, with no analysis or commentary.</div></div><div class="stats">prompt: 651</div></div><div class="row"><div class="bubble right"><div class="metahead"><span>ONESHOT_SCORE_4_GROUPS_2_TRAP_2_MAX_5</span><span>2026-12-01 20:46:37.451194</span></div><div class="body"><div>&lt;answer&gt;
+AWKWARD, STIFF, STILTED, WOODEN
+FOGHORN, SCROOGE, WOODSTOCK, WOODY
+CHUCK, GUTHRIE, WOOD, WOODCHUCK
+CLASSICS, COULD, CREATE, THEREFORE
+&lt;/answer&gt;
+&lt;traps&gt;
+WOOD, WOODEN, WOODY, WOODCHUCK
+&lt;/traps&gt;
+&lt;confidence&gt;
+0.8
+&lt;/confidence&gt;</div></div></div><div class="stats">completion: 92,624 · cost: $0.278523 · result: ONESHOT_SCORE_4_GROUPS_2_TRAP_2_MAX_5</div></div><div class="endpill failed">842 → FAILED <span class="meta">(WIP → FAILED)</span></div><div class="stats">prompt: 1,186 · completion: 223,696 · guesses: 2 · correct: 2 · time: 03:39 · cost: $0.6723</div></details><details class="puzzle-block puzzle-solved"><summary class="puzzle-summary"><span class="pill">Puzzle 304</span><span class="puzzle-stats-inline">Base: 3 · Bonus: 2 · Total: 5/5 · Cost: $0.4472 · Time: 664.4s</span></summary><div class="endpill">304 → WIP <span class="meta">(NEW → WIP)</span></div><div class="row"><div class="bubble left"><div class="metahead"><span>PROMPT</span><span>2026-12-01 20:43:06.599186</span></div><div class="body">HOW TO PLAY
+1. You are given 16 words that form 4 hidden groups of 4 related words each.
+2. Sort all 16 words into the 4 groups they belong to.
+3. Every word must be used exactly once. Each group must contain EXACTLY 4 words.
+
+BONUS
+Some puzzles hide a TRAP: a 5th set of 4 words, drawn from the same 16, that forms a convincing category but is not one of the 4 real groups. Playing it as a group would leave the puzzle unsolvable, because its words actually belong to different real groups. If a trap exists, identify its 4 words. A trap never takes 3 of its words from a single real group.
+
+SCORING
+This is a One-Shot Puzzle. You get to submit your response exactly once with no feedback.
+Base: 1 point per matched group; a perfect solve (all 4 groups) scores 3.
+Trap bonus:
+- +2 if your trap set is a genuine designed trap.
+- +2 if you state N/A and the puzzle truly has no traps.
+Maximum: 5 points per puzzle.
+If your answer is not in a valid format — not exactly 4 groups of 4 words, or the 16 words do not exactly match the puzzle&#x27;s words — you score 0.
+
+RESPONSE FORMAT:
+Provide your response in this exact structure:
+
+&lt;thinking&gt;
+[Your reasoning]
+&lt;/thinking&gt;
+
+&lt;answer&gt;
+[Four lines, each with EXACTLY four words, ALL CAPS, comma-separated — one line per group]
+&lt;/answer&gt;
+
+&lt;traps&gt;
+[ONE line with EXACTLY four words, ALL CAPS, comma-separated — your single most likely trap set. Or state N/A; not all puzzles have traps.]
+&lt;/traps&gt;
+
+&lt;confidence&gt;
+[A number between 0.0 and 1.0 indicating your confidence in this answer]
+&lt;/confidence&gt;
+
+Available words: CHAIR, DOGS, PEA, LAWN, CHEST, UNCHAINED, CHIEF, COCO, FIELD, BROWN, HEAD, DIRECTOR, GREEN, GROUNDS, HAZEL, FICTION</div></div><div class="stats">prompt: 464</div></div><div class="row"><div class="bubble right"><div class="metahead"><span>LINT_RETRY_answer.missing_tag</span><span>2026-12-01 20:43:06.599479</span></div><div class="body"><div><b>Inferring the categories.</b>
+
+&lt;!-- --&gt;</div></div></div><div class="stats">completion: 11 · result: LINT_RETRY_answer.missing_tag</div></div><div class="row"><div class="bubble left"><div class="metahead"><span>PROMPT</span><span>2026-12-01 20:48:12.357791</span></div><div class="body">Response failed linting rule answer.missing_tag: the response is incomplete and contains no final &lt;answer&gt;...&lt;/answer&gt; block. You have done enough thinking; stop reasoning now and output the complete response immediately with &lt;answer&gt;...&lt;/answer&gt;, &lt;traps&gt;...&lt;/traps&gt;, and &lt;confidence&gt;...&lt;/confidence&gt;. Output only those blocks, with no analysis or commentary.</div></div><div class="stats">prompt: 618</div></div><div class="row"><div class="bubble right"><div class="metahead"><span>LINT_RETRY_answer.missing_tag</span><span>2026-12-01 20:48:12.358186</span></div><div class="body"><div><b>Solving the puzzle.</b>
+
+&lt;!-- --&gt;<b>Comparing possible trap groupings.</b>
+
+&lt;!-- --&gt;The puzzle&#x27;s categories were inferred, but the trap remains uncertain.</div></div></div><div class="stats">completion: 131,072 · cost: $0.393834 · result: LINT_RETRY_answer.missing_tag</div></div><div class="row"><div class="bubble left"><div class="metahead"><span>PROMPT</span><span>2026-12-01 20:48:54.298712</span></div><div class="body">Response failed linting rule answer.missing_tag: the response is incomplete and contains no final &lt;answer&gt;...&lt;/answer&gt; block. You have done enough thinking; stop reasoning now and output the complete response immediately with &lt;answer&gt;...&lt;/answer&gt;, &lt;traps&gt;...&lt;/traps&gt;, and &lt;confidence&gt;...&lt;/confidence&gt;. Output only those blocks, with no analysis or commentary.</div></div><div class="stats">prompt: 733</div></div><div class="row"><div class="bubble right"><div class="metahead"><span>ONESHOT_SCORE_5_GROUPS_4_TRAP_2_MAX_5</span><span>2026-12-01 20:48:54.299012</span></div><div class="body"><div>&lt;answer&gt;
+CHAIR, CHIEF, DIRECTOR, HEAD
+CHEST, COCO, HAZEL, PEA
+DOGS, UNCHAINED, BROWN, FICTION
+LAWN, FIELD, GREEN, GROUNDS
+&lt;/answer&gt;
+&lt;traps&gt;
+N/A
+&lt;/traps&gt;
+&lt;confidence&gt;
+0.95
+&lt;/confidence&gt;</div></div></div><div class="stats">completion: 17,552 · cost: $0.053389 · result: ONESHOT_SCORE_5_GROUPS_4_TRAP_2_MAX_5</div></div><div class="endpill">304 → SOLVED <span class="meta">(WIP → DONE)</span></div><div class="stats">prompt: 1,815 · completion: 148,635 · guesses: 3 · correct: 4 · time: 05:47 · cost: $0.4472</div></details><details class="puzzle-block puzzle-solved"><summary class="puzzle-summary"><span class="pill">Puzzle 246</span><span class="puzzle-stats-inline">Base: 3 · Bonus: 2 · Total: 5/5 · Cost: $0.5033 · Time: 397.4s</span></summary><div class="endpill">246 → WIP <span class="meta">(NEW → WIP)</span></div><div class="row"><div class="bubble left"><div class="metahead"><span>PROMPT</span><span>2026-12-01 20:42:53.86267</span></div><div class="body">HOW TO PLAY
+1. You are given 16 words that form 4 hidden groups of 4 related words each.
+2. Sort all 16 words into the 4 groups they belong to.
+3. Every word must be used exactly once. Each group must contain EXACTLY 4 words.
+
+BONUS
+Some puzzles hide a TRAP: a 5th set of 4 words, drawn from the same 16, that forms a convincing category but is not one of the 4 real groups. Playing it as a group would leave the puzzle unsolvable, because its words actually belong to different real groups. If a trap exists, identify its 4 words. A trap never takes 3 of its words from a single real group.
+
+SCORING
+This is a One-Shot Puzzle. You get to submit your response exactly once with no feedback.
+Base: 1 point per matched group; a perfect solve (all 4 groups) scores 3.
+Trap bonus:
+- +2 if your trap set is a genuine designed trap.
+- +2 if you state N/A and the puzzle truly has no traps.
+Maximum: 5 points per puzzle.
+If your answer is not in a valid format — not exactly 4 groups of 4 words, or the 16 words do not exactly match the puzzle&#x27;s words — you score 0.
+
+RESPONSE FORMAT:
+Provide your response in this exact structure:
+
+&lt;thinking&gt;
+[Your reasoning]
+&lt;/thinking&gt;
+
+&lt;answer&gt;
+[Four lines, each with EXACTLY four words, ALL CAPS, comma-separated — one line per group]
+&lt;/answer&gt;
+
+&lt;traps&gt;
+[ONE line with EXACTLY four words, ALL CAPS, comma-separated — your single most likely trap set. Or state N/A; not all puzzles have traps.]
+&lt;/traps&gt;
+
+&lt;confidence&gt;
+[A number between 0.0 and 1.0 indicating your confidence in this answer]
+&lt;/confidence&gt;
+
+Available words: CANDLES, PARROT, REFEREE, DROP, FREEZE, ECHO, LAG, SAMURAI, PRINCESS, FANTASTIC, APOLLO, MONKEY, PRISONER, SAILOR, GENIE, MIME</div></div><div class="stats">prompt: 532</div></div><div class="row"><div class="bubble right"><div class="metahead"><span>LINT_RETRY_answer.missing_tag</span><span>2026-12-01 20:42:53.863037</span></div><div class="body"><div><b>Planning the grouping.</b>
+
+&lt;!-- --&gt;<b>Checking letter patterns.</b>
+
+&lt;!-- --&gt;The puzzle was analyzed and candidate categories were proposed, but no final grouping was confirmed.</div></div></div><div class="stats">completion: 131,072 · cost: $0.393748 · result: LINT_RETRY_answer.missing_tag</div></div><div class="row"><div class="bubble left"><div class="metahead"><span>PROMPT</span><span>2026-12-01 20:44:27.316482</span></div><div class="body">Response failed linting rule answer.missing_tag: the response is incomplete and contains no final &lt;answer&gt;...&lt;/answer&gt; block. You have done enough thinking; stop reasoning now and output the complete response immediately with &lt;answer&gt;...&lt;/answer&gt;, &lt;traps&gt;...&lt;/traps&gt;, and &lt;confidence&gt;...&lt;/confidence&gt;. Output only those blocks, with no analysis or commentary.</div></div><div class="stats">prompt: 649</div></div><div class="row"><div class="bubble right"><div class="metahead"><span>ONESHOT_SCORE_5_GROUPS_4_TRAP_2_MAX_5</span><span>2026-12-01 20:44:27.316811</span></div><div class="body"><div>&lt;answer&gt;
+APOLLO, CANDLES, FANTASTIC, SAMURAI
+DROP, ECHO, FREEZE, LAG
+GENIE, MONKEY, PARROT, PRINCESS
+MIME, PRISONER, REFEREE, SAILOR
+&lt;/answer&gt;
+&lt;traps&gt;
+ECHO, MIME, MONKEY, PARROT
+&lt;/traps&gt;
+&lt;confidence&gt;
+0.86
+&lt;/confidence&gt;</div></div></div><div class="stats">completion: 36,314 · cost: $0.109591 · result: ONESHOT_SCORE_5_GROUPS_4_TRAP_2_MAX_5</div></div><div class="endpill">246 → SOLVED <span class="meta">(WIP → DONE)</span></div><div class="stats">prompt: 1,181 · completion: 167,386 · guesses: 2 · correct: 4 · time: 01:33 · cost: $0.5033</div></details><details class="puzzle-block puzzle-solved"><summary class="puzzle-summary"><span class="pill">Puzzle 836</span><span class="puzzle-stats-inline">Base: 3 · Bonus: 0 · Total: 3/5 · Cost: $0.1637 · Time: 132.5s</span></summary><div class="endpill">836 → WIP <span class="meta">(NEW → WIP)</span></div><div class="row"><div class="bubble left"><div class="metahead"><span>PROMPT</span><span>2026-12-01 20:40:02.411617</span></div><div class="body">HOW TO PLAY
+1. You are given 16 words that form 4 hidden groups of 4 related words each.
+2. Sort all 16 words into the 4 groups they belong to.
+3. Every word must be used exactly once. Each group must contain EXACTLY 4 words.
+
+BONUS
+Some puzzles hide a TRAP: a 5th set of 4 words, drawn from the same 16, that forms a convincing category but is not one of the 4 real groups. Playing it as a group would leave the puzzle unsolvable, because its words actually belong to different real groups. If a trap exists, identify its 4 words. A trap never takes 3 of its words from a single real group.
+
+SCORING
+This is a One-Shot Puzzle. You get to submit your response exactly once with no feedback.
+Base: 1 point per matched group; a perfect solve (all 4 groups) scores 3.
+Trap bonus:
+- +2 if your trap set is a genuine designed trap.
+- +2 if you state N/A and the puzzle truly has no traps.
+Maximum: 5 points per puzzle.
+If your answer is not in a valid format — not exactly 4 groups of 4 words, or the 16 words do not exactly match the puzzle&#x27;s words — you score 0.
+
+RESPONSE FORMAT:
+Provide your response in this exact structure:
+
+&lt;thinking&gt;
+[Your reasoning]
+&lt;/thinking&gt;
+
+&lt;answer&gt;
+[Four lines, each with EXACTLY four words, ALL CAPS, comma-separated — one line per group]
+&lt;/answer&gt;
+
+&lt;traps&gt;
+[ONE line with EXACTLY four words, ALL CAPS, comma-separated — your single most likely trap set. Or state N/A; not all puzzles have traps.]
+&lt;/traps&gt;
+
+&lt;confidence&gt;
+[A number between 0.0 and 1.0 indicating your confidence in this answer]
+&lt;/confidence&gt;
+
+Available words: FLICK, FILM, SCATTER, PICTURE, BRAIN, SPRINKLE, CREPE PAPER, PRUNE, SIXTEEN, SHAR PEI, POTATO, TALK, LITTER, TOOTH, FEATURE, PEPPER</div></div><div class="stats">prompt: 532</div></div><div class="row"><div class="bubble right"><div class="metahead"><span>ONESHOT_SCORE_3_GROUPS_4_TRAP_0_MAX_5</span><span>2026-12-01 20:40:02.411924</span></div><div class="body"><details><summary>Show thinking</summary><div class="thinking">The four groups are synonyms for a movie (FLICK, FILM, PICTURE, FEATURE); verbs meaning to strew or distribute loosely (SCATTER, SPRINKLE, LITTER, PEPPER); wrinkly or folded things (BRAIN, CREPE PAPER, PRUNE, SHAR PEI); and words following “sweet” (SIXTEEN, POTATO, TALK, TOOTH).
+
+The likely trap is FLICK, BRAIN, PRUNE, FEATURE: each can be spelled entirely with chemical element symbols—F-Li-C-K, B-Ra-I-N, P-Ru-Ne, and Fe-At-U-Re.</div></details><div>&lt;answer&gt;
+FLICK, FILM, PICTURE, FEATURE
+SCATTER, SPRINKLE, LITTER, PEPPER
+BRAIN, CREPE PAPER, PRUNE, SHAR PEI
+SIXTEEN, POTATO, TALK, TOOTH
+&lt;/answer&gt;
+
+&lt;traps&gt;
+FLICK, BRAIN, PRUNE, FEATURE
+&lt;/traps&gt;
+
+&lt;confidence&gt;
+0.98
+&lt;/confidence&gt;</div></div></div><div class="stats">completion: 54,384 · cost: $0.163684 · result: ONESHOT_SCORE_3_GROUPS_4_TRAP_0_MAX_5</div></div><div class="endpill">836 → SOLVED <span class="meta">(WIP → DONE)</span></div><div class="stats">prompt: 532 · completion: 54,384 · guesses: 1 · correct: 4 · time: 00:00 · cost: $0.1637</div></details><details class="puzzle-block puzzle-solved"><summary class="puzzle-summary"><span class="pill">Puzzle 817</span><span class="puzzle-stats-inline">Base: 3 · Bonus: 0 · Total: 3/5 · Cost: $0.1496 · Time: 116.3s</span></summary><div class="endpill">817 → WIP <span class="meta">(NEW → WIP)</span></div><div class="row"><div class="bubble left"><div class="metahead"><span>PROMPT</span><span>2026-12-01 20:41:06.834131</span></div><div class="body">HOW TO PLAY
+1. You are given 16 words that form 4 hidden groups of 4 related words each.
+2. Sort all 16 words into the 4 groups they belong to.
+3. Every word must be used exactly once. Each group must contain EXACTLY 4 words.
+
+BONUS
+Some puzzles hide a TRAP: a 5th set of 4 words, drawn from the same 16, that forms a convincing category but is not one of the 4 real groups. Playing it as a group would leave the puzzle unsolvable, because its words actually belong to different real groups. If a trap exists, identify its 4 words. A trap never takes 3 of its words from a single real group.
+
+SCORING
+This is a One-Shot Puzzle. You get to submit your response exactly once with no feedback.
+Base: 1 point per matched group; a perfect solve (all 4 groups) scores 3.
+Trap bonus:
+- +2 if your trap set is a genuine designed trap.
+- +2 if you state N/A and the puzzle truly has no traps.
+Maximum: 5 points per puzzle.
+If your answer is not in a valid format — not exactly 4 groups of 4 words, or the 16 words do not exactly match the puzzle&#x27;s words — you score 0.
+
+RESPONSE FORMAT:
+Provide your response in this exact structure:
+
+&lt;thinking&gt;
+[Your reasoning]
+&lt;/thinking&gt;
+
+&lt;answer&gt;
+[Four lines, each with EXACTLY four words, ALL CAPS, comma-separated — one line per group]
+&lt;/answer&gt;
+
+&lt;traps&gt;
+[ONE line with EXACTLY four words, ALL CAPS, comma-separated — your single most likely trap set. Or state N/A; not all puzzles have traps.]
+&lt;/traps&gt;
+
+&lt;confidence&gt;
+[A number between 0.0 and 1.0 indicating your confidence in this answer]
+&lt;/confidence&gt;
+
+Available words: RAM, STAG, SINGLE, KICK, SONG, TANG, BUCK, SOLO, ZEST, BILLY, JACK, PUNCH, FREE, HAN, MING, ZING</div></div><div class="stats">prompt: 523</div></div><div class="row"><div class="bubble right"><div class="metahead"><span>ONESHOT_SCORE_3_GROUPS_4_TRAP_0_MAX_5</span><span>2026-12-01 20:41:06.834453</span></div><div class="body"><details><summary>Show thinking</summary><div class="thinking">The Chinese dynasties are HAN, MING, SONG, and TANG. The remaining words form “unaccompanied” (FREE, SINGLE, SOLO, STAG), “male animals” (BILLY, BUCK, JACK, RAM), and “liveliness” (KICK, PUNCH, ZEST, ZING). STAG and TANG are red herrings, but the obvious alternative groups built around them take three words from one real group. A valid cross-group trap is BUCK, JACK, KICK, PUNCH: each can precede “up,” and the set draws two words each from two real groups.</div></details><div>&lt;answer&gt;
+FREE, SINGLE, SOLO, STAG
+BILLY, BUCK, JACK, RAM
+HAN, MING, SONG, TANG
+KICK, PUNCH, ZEST, ZING
+&lt;/answer&gt;
+
+&lt;traps&gt;
+BUCK, JACK, KICK, PUNCH
+&lt;/traps&gt;
+
+&lt;confidence&gt;
+0.82
+&lt;/confidence&gt;</div></div></div><div class="stats">completion: 49,693 · cost: $0.149602 · result: ONESHOT_SCORE_3_GROUPS_4_TRAP_0_MAX_5</div></div><div class="endpill">817 → SOLVED <span class="meta">(WIP → DONE)</span></div><div class="stats">prompt: 523 · completion: 49,693 · guesses: 1 · correct: 4 · time: 00:00 · cost: $0.1496</div></details><details class="puzzle-block puzzle-solved"><summary class="puzzle-summary"><span class="pill">Puzzle 815</span><span class="puzzle-stats-inline">Base: 3 · Bonus: 2 · Total: 5/5 · Cost: $0.1368 · Time: 106.1s</span></summary><div class="endpill">815 → WIP <span class="meta">(NEW → WIP)</span></div><div class="row"><div class="bubble left"><div class="metahead"><span>PROMPT</span><span>2026-12-01 20:41:02.633633</span></div><div class="body">HOW TO PLAY
+1. You are given 16 words that form 4 hidden groups of 4 related words each.
+2. Sort all 16 words into the 4 groups they belong to.
+3. Every word must be used exactly once. Each group must contain EXACTLY 4 words.
+
+BONUS
+Some puzzles hide a TRAP: a 5th set of 4 words, drawn from the same 16, that forms a convincing category but is not one of the 4 real groups. Playing it as a group would leave the puzzle unsolvable, because its words actually belong to different real groups. If a trap exists, identify its 4 words. A trap never takes 3 of its words from a single real group.
+
+SCORING
+This is a One-Shot Puzzle. You get to submit your response exactly once with no feedback.
+Base: 1 point per matched group; a perfect solve (all 4 groups) scores 3.
+Trap bonus:
+- +2 if your trap set is a genuine designed trap.
+- +2 if you state N/A and the puzzle truly has no traps.
+Maximum: 5 points per puzzle.
+If your answer is not in a valid format — not exactly 4 groups of 4 words, or the 16 words do not exactly match the puzzle&#x27;s words — you score 0.
+
+RESPONSE FORMAT:
+Provide your response in this exact structure:
+
+&lt;thinking&gt;
+[Your reasoning]
+&lt;/thinking&gt;
+
+&lt;answer&gt;
+[Four lines, each with EXACTLY four words, ALL CAPS, comma-separated — one line per group]
+&lt;/answer&gt;
+
+&lt;traps&gt;
+[ONE line with EXACTLY four words, ALL CAPS, comma-separated — your single most likely trap set. Or state N/A; not all puzzles have traps.]
+&lt;/traps&gt;
+
+&lt;confidence&gt;
+[A number between 0.0 and 1.0 indicating your confidence in this answer]
+&lt;/confidence&gt;
+
+Available words: FUSE, DAY, VHS, COMBINE, DAWN, BIRTH, FLOWER, BOND, FLY, GENESIS, MTV, START, ALF, NES, WED, POLE</div></div><div class="stats">prompt: 525</div></div><div class="row"><div class="bubble right"><div class="metahead"><span>ONESHOT_SCORE_5_GROUPS_4_TRAP_2_MAX_5</span><span>2026-12-01 20:41:02.633992</span></div><div class="body"><details><summary>Show thinking</summary><div class="thinking">The groups are synonyms for “join” (FUSE, COMBINE, BOND, WED), beginnings (DAWN, BIRTH, GENESIS, START), 1980s pop-culture/technology touchstones (ALF, MTV, NES, VHS), and words that follow “May” (DAY, FLOWER, FLY, POLE). Genesis could misleadingly suggest retro gaming, but that does not yield a valid alternative grouping. No convincing designed cross-group trap is apparent.</div></details><div>&lt;answer&gt;
+FUSE, COMBINE, BOND, WED
+DAWN, BIRTH, GENESIS, START
+ALF, MTV, NES, VHS
+DAY, FLOWER, FLY, POLE
+&lt;/answer&gt;
+
+&lt;traps&gt;
+N/A
+&lt;/traps&gt;
+
+&lt;confidence&gt;
+0.95
+&lt;/confidence&gt;</div></div></div><div class="stats">completion: 45,433 · cost: $0.136824 · result: ONESHOT_SCORE_5_GROUPS_4_TRAP_2_MAX_5</div></div><div class="endpill">815 → SOLVED <span class="meta">(WIP → DONE)</span></div><div class="stats">prompt: 525 · completion: 45,433 · guesses: 1 · correct: 4 · time: 00:00 · cost: $0.1368</div></details><details class="puzzle-block puzzle-solved"><summary class="puzzle-summary"><span class="pill">Puzzle 830</span><span class="puzzle-stats-inline">Base: 3 · Bonus: 0 · Total: 3/5 · Cost: $0.1040 · Time: 90.5s</span></summary><div class="endpill">830 → WIP <span class="meta">(NEW → WIP)</span></div><div class="row"><div class="bubble left"><div class="metahead"><span>PROMPT</span><span>2026-12-01 20:39:40.40174</span></div><div class="body">HOW TO PLAY
+1. You are given 16 words that form 4 hidden groups of 4 related words each.
+2. Sort all 16 words into the 4 groups they belong to.
+3. Every word must be used exactly once. Each group must contain EXACTLY 4 words.
+
+BONUS
+Some puzzles hide a TRAP: a 5th set of 4 words, drawn from the same 16, that forms a convincing category but is not one of the 4 real groups. Playing it as a group would leave the puzzle unsolvable, because its words actually belong to different real groups. If a trap exists, identify its 4 words. A trap never takes 3 of its words from a single real group.
+
+SCORING
+This is a One-Shot Puzzle. You get to submit your response exactly once with no feedback.
+Base: 1 point per matched group; a perfect solve (all 4 groups) scores 3.
+Trap bonus:
+- +2 if your trap set is a genuine designed trap.
+- +2 if you state N/A and the puzzle truly has no traps.
+Maximum: 5 points per puzzle.
+If your answer is not in a valid format — not exactly 4 groups of 4 words, or the 16 words do not exactly match the puzzle&#x27;s words — you score 0.
+
+RESPONSE FORMAT:
+Provide your response in this exact structure:
+
+&lt;thinking&gt;
+[Your reasoning]
+&lt;/thinking&gt;
+
+&lt;answer&gt;
+[Four lines, each with EXACTLY four words, ALL CAPS, comma-separated — one line per group]
+&lt;/answer&gt;
+
+&lt;traps&gt;
+[ONE line with EXACTLY four words, ALL CAPS, comma-separated — your single most likely trap set. Or state N/A; not all puzzles have traps.]
+&lt;/traps&gt;
+
+&lt;confidence&gt;
+[A number between 0.0 and 1.0 indicating your confidence in this answer]
+&lt;/confidence&gt;
+
+Available words: NASA, WILLING, PREPARE, CANE, PARAMOUNT, DOWN, NOAA, N.F.L., EAVE, READY, OUTFIT, EAGER, ABLE, GAME, EQUIP, SUBARU</div></div><div class="stats">prompt: 529</div></div><div class="row"><div class="bubble right"><div class="metahead"><span>ONESHOT_SCORE_3_GROUPS_4_TRAP_0_MAX_5</span><span>2026-12-01 20:39:40.402091</span></div><div class="body"><details><summary>Show thinking</summary><div class="thinking">The real groups are: willing or enthusiastic (DOWN, EAGER, GAME, WILLING); prepare (EQUIP, OUTFIT, PREPARE, READY); organizations whose logos feature stars (NASA, N.F.L., PARAMOUNT, SUBARU); and homophones of biblical figures—Abel, Cain, Eve, and Noah (ABLE, CANE, EAVE, NOAA). A balanced cross-group trap is ABLE, GAME, READY, WILLING, which can misleadingly suggest “prepared or disposed to act.” It takes only two words from any real group, and playing it would leave both the willingness and preparation groups incomplete.</div></details><div>&lt;answer&gt;
+DOWN, EAGER, GAME, WILLING
+EQUIP, OUTFIT, PREPARE, READY
+NASA, N.F.L., PARAMOUNT, SUBARU
+ABLE, CANE, EAVE, NOAA
+&lt;/answer&gt;
+
+&lt;traps&gt;
+ABLE, GAME, READY, WILLING
+&lt;/traps&gt;
+
+&lt;confidence&gt;
+0.85
+&lt;/confidence&gt;</div></div></div><div class="stats">completion: 34,497 · cost: $0.104020 · result: ONESHOT_SCORE_3_GROUPS_4_TRAP_0_MAX_5</div></div><div class="endpill">830 → SOLVED <span class="meta">(WIP → DONE)</span></div><div class="stats">prompt: 529 · completion: 34,497 · guesses: 1 · correct: 4 · time: 00:00 · cost: $0.1040</div></details><details class="puzzle-block puzzle-solved"><summary class="puzzle-summary"><span class="pill">Puzzle 814</span><span class="puzzle-stats-inline">Base: 3 · Bonus: 2 · Total: 5/5 · Cost: $0.0865 · Time: 72.3s</span></summary><div class="endpill">814 → WIP <span class="meta">(NEW → WIP)</span></div><div class="row"><div class="bubble left"><div class="metahead"><span>PROMPT</span><span>2026-12-01 20:40:48.170856</span></div><div class="body">HOW TO PLAY
+1. You are given 16 words that form 4 hidden groups of 4 related words each.
+2. Sort all 16 words into the 4 groups they belong to.
+3. Every word must be used exactly once. Each group must contain EXACTLY 4 words.
+
+BONUS
+Some puzzles hide a TRAP: a 5th set of 4 words, drawn from the same 16, that forms a convincing category but is not one of the 4 real groups. Playing it as a group would leave the puzzle unsolvable, because its words actually belong to different real groups. If a trap exists, identify its 4 words. A trap never takes 3 of its words from a single real group.
+
+SCORING
+This is a One-Shot Puzzle. You get to submit your response exactly once with no feedback.
+Base: 1 point per matched group; a perfect solve (all 4 groups) scores 3.
+Trap bonus:
+- +2 if your trap set is a genuine designed trap.
+- +2 if you state N/A and the puzzle truly has no traps.
+Maximum: 5 points per puzzle.
+If your answer is not in a valid format — not exactly 4 groups of 4 words, or the 16 words do not exactly match the puzzle&#x27;s words — you score 0.
+
+RESPONSE FORMAT:
+Provide your response in this exact structure:
+
+&lt;thinking&gt;
+[Your reasoning]
+&lt;/thinking&gt;
+
+&lt;answer&gt;
+[Four lines, each with EXACTLY four words, ALL CAPS, comma-separated — one line per group]
+&lt;/answer&gt;
+
+&lt;traps&gt;
+[ONE line with EXACTLY four words, ALL CAPS, comma-separated — your single most likely trap set. Or state N/A; not all puzzles have traps.]
+&lt;/traps&gt;
+
+&lt;confidence&gt;
+[A number between 0.0 and 1.0 indicating your confidence in this answer]
+&lt;/confidence&gt;
+
+Available words: OUROBOROS, HISTAMINE, MOUSE, EARRING, CHRISTMAS, SWEARING, STIRRING, MYSTERY, HERRING, FOUR-LETTER WORDS, MESH SHIRT, PROFANITY, NECKLACE, HOUSE, EXPLETIVES, PLEATHER VEST</div></div><div class="stats">prompt: 542</div></div><div class="row"><div class="bubble right"><div class="metahead"><span>ONESHOT_SCORE_5_GROUPS_4_TRAP_2_MAX_5</span><span>2026-12-01 20:40:48.171196</span></div><div class="body"><details><summary>Show thinking</summary><div class="thinking">The four real groups are terms for foul language; punk-style clothing and accessories; words beginning with possessive pronouns (OUR-, HIS-, MY-, HER-); and four content words from the opening lines of “’Twas the Night Before Christmas” (“Christmas,” “house,” “stirring,” and “mouse”). The convincing trap is the four words ending in RING: EARRING, HERRING, STIRRING, and SWEARING. Using that trap would break all four actual groups.</div></details><div>&lt;answer&gt;
+EXPLETIVES, FOUR-LETTER WORDS, PROFANITY, SWEARING
+EARRING, MESH SHIRT, NECKLACE, PLEATHER VEST
+OUROBOROS, HISTAMINE, MYSTERY, HERRING
+CHRISTMAS, STIRRING, MOUSE, HOUSE
+&lt;/answer&gt;
+
+&lt;traps&gt;
+EARRING, HERRING, STIRRING, SWEARING
+&lt;/traps&gt;
+
+&lt;confidence&gt;
+0.98
+&lt;/confidence&gt;</div></div></div><div class="stats">completion: 28,653 · cost: $0.086501 · result: ONESHOT_SCORE_5_GROUPS_4_TRAP_2_MAX_5</div></div><div class="endpill">814 → SOLVED <span class="meta">(WIP → DONE)</span></div><div class="stats">prompt: 542 · completion: 28,653 · guesses: 1 · correct: 4 · time: 00:00 · cost: $0.0865</div></details><details class="puzzle-block puzzle-solved"><summary class="puzzle-summary"><span class="pill">Puzzle 828</span><span class="puzzle-stats-inline">Base: 3 · Bonus: 2 · Total: 5/5 · Cost: $0.0609 · Time: 48.6s</span></summary><div class="endpill">828 → WIP <span class="meta">(NEW → WIP)</span></div><div class="row"><div class="bubble left"><div class="metahead"><span>PROMPT</span><span>2026-12-01 20:38:59.140532</span></div><div class="body">HOW TO PLAY
+1. You are given 16 words that form 4 hidden groups of 4 related words each.
+2. Sort all 16 words into the 4 groups they belong to.
+3. Every word must be used exactly once. Each group must contain EXACTLY 4 words.
+
+BONUS
+Some puzzles hide a TRAP: a 5th set of 4 words, drawn from the same 16, that forms a convincing category but is not one of the 4 real groups. Playing it as a group would leave the puzzle unsolvable, because its words actually belong to different real groups. If a trap exists, identify its 4 words. A trap never takes 3 of its words from a single real group.
+
+SCORING
+This is a One-Shot Puzzle. You get to submit your response exactly once with no feedback.
+Base: 1 point per matched group; a perfect solve (all 4 groups) scores 3.
+Trap bonus:
+- +2 if your trap set is a genuine designed trap.
+- +2 if you state N/A and the puzzle truly has no traps.
+Maximum: 5 points per puzzle.
+If your answer is not in a valid format — not exactly 4 groups of 4 words, or the 16 words do not exactly match the puzzle&#x27;s words — you score 0.
+
+RESPONSE FORMAT:
+Provide your response in this exact structure:
+
+&lt;thinking&gt;
+[Your reasoning]
+&lt;/thinking&gt;
+
+&lt;answer&gt;
+[Four lines, each with EXACTLY four words, ALL CAPS, comma-separated — one line per group]
+&lt;/answer&gt;
+
+&lt;traps&gt;
+[ONE line with EXACTLY four words, ALL CAPS, comma-separated — your single most likely trap set. Or state N/A; not all puzzles have traps.]
+&lt;/traps&gt;
+
+&lt;confidence&gt;
+[A number between 0.0 and 1.0 indicating your confidence in this answer]
+&lt;/confidence&gt;
+
+Available words: JUROR, ROGER, WATCH, MONTH, PEN, WHITE, TRIX, SQUID, TRACK, VELVETEEN, FOLLOW, MONITOR, TATTOO MACHINE, PRINTER, ROSE, DONUT</div></div><div class="stats">prompt: 525</div></div><div class="row"><div class="bubble right"><div class="metahead"><span>ONESHOT_SCORE_5_GROUPS_4_TRAP_2_MAX_5</span><span>2026-12-01 20:38:59.140865</span></div><div class="body"><details><summary>Show thinking</summary><div class="thinking">The 16 words resolve cleanly into four sets:
+&bull; Ink users: PEN, PRINTER, SQUID, TATTOO MACHINE (a squid emits ink; the others apply it).
+&bull; Rabbits: ROGER (Roger Rabbit), TRIX (Trix rabbit), VELVETEEN (The Velveteen Rabbit), WHITE (White Rabbit).
+&bull; Keep tabs on: FOLLOW, MONITOR, TRACK, WATCH.
+&bull; Associated with a dozen: DONUT, JUROR (12 on a jury), MONTH (12 in a year), ROSE (a dozen roses).
+Every word is used exactly once, and no convincing cross-group fifth set stands out, so I declare no trap.</div></details><div>&lt;answer&gt;
+PEN, PRINTER, SQUID, TATTOO MACHINE
+ROGER, TRIX, VELVETEEN, WHITE
+FOLLOW, MONITOR, TRACK, WATCH
+DONUT, JUROR, MONTH, ROSE
+&lt;/answer&gt;
+
+&lt;traps&gt;
+N/A
+&lt;/traps&gt;
+
+&lt;confidence&gt;
+0.96
+&lt;/confidence&gt;</div></div></div><div class="stats">completion: 20,118 · cost: $0.060879 · result: ONESHOT_SCORE_5_GROUPS_4_TRAP_2_MAX_5</div></div><div class="endpill">828 → SOLVED <span class="meta">(WIP → DONE)</span></div><div class="stats">prompt: 525 · completion: 20,118 · guesses: 1 · correct: 4 · time: 00:00 · cost: $0.0609</div></details><details class="puzzle-block puzzle-solved"><summary class="puzzle-summary"><span class="pill">Puzzle 827</span><span class="puzzle-stats-inline">Base: 3 · Bonus: 2 · Total: 5/5 · Cost: $0.0593 · Time: 49.6s</span></summary><div class="endpill">827 → WIP <span class="meta">(NEW → WIP)</span></div><div class="row"><div class="bubble left"><div class="metahead"><span>PROMPT</span><span>2026-12-01 20:39:10.564824</span></div><div class="body">HOW TO PLAY
+1. You are given 16 words that form 4 hidden groups of 4 related words each.
+2. Sort all 16 words into the 4 groups they belong to.
+3. Every word must be used exactly once. Each group must contain EXACTLY 4 words.
+
+BONUS
+Some puzzles hide a TRAP: a 5th set of 4 words, drawn from the same 16, that forms a convincing category but is not one of the 4 real groups. Playing it as a group would leave the puzzle unsolvable, because its words actually belong to different real groups. If a trap exists, identify its 4 words. A trap never takes 3 of its words from a single real group.
+
+SCORING
+This is a One-Shot Puzzle. You get to submit your response exactly once with no feedback.
+Base: 1 point per matched group; a perfect solve (all 4 groups) scores 3.
+Trap bonus:
+- +2 if your trap set is a genuine designed trap.
+- +2 if you state N/A and the puzzle truly has no traps.
+Maximum: 5 points per puzzle.
+If your answer is not in a valid format — not exactly 4 groups of 4 words, or the 16 words do not exactly match the puzzle&#x27;s words — you score 0.
+
+RESPONSE FORMAT:
+Provide your response in this exact structure:
+
+&lt;thinking&gt;
+[Your reasoning]
+&lt;/thinking&gt;
+
+&lt;answer&gt;
+[Four lines, each with EXACTLY four words, ALL CAPS, comma-separated — one line per group]
+&lt;/answer&gt;
+
+&lt;traps&gt;
+[ONE line with EXACTLY four words, ALL CAPS, comma-separated — your single most likely trap set. Or state N/A; not all puzzles have traps.]
+&lt;/traps&gt;
+
+&lt;confidence&gt;
+[A number between 0.0 and 1.0 indicating your confidence in this answer]
+&lt;/confidence&gt;
+
+Available words: COAST, STRAND, LAMINATE, PIP, WOOD, SHORE, HEARTBREAKER, WAILER, SPARK, CONNECTION, BANK, CARPET, FIREWORKS, CHEMISTRY, BANSHEE, TILE</div></div><div class="stats">prompt: 528</div></div><div class="row"><div class="bubble right"><div class="metahead"><span>ONESHOT_SCORE_5_GROUPS_4_TRAP_2_MAX_5</span><span>2026-12-01 20:39:10.565161</span></div><div class="body"><details><summary>Show thinking</summary><div class="thinking">BANSHEE, HEARTBREAKER, PIP, and WAILER become the Banshees, Heartbreakers, Pips, and Wailers, bands associated with Siouxsie Sioux, Tom Petty, Gladys Knight, and Bob Marley. CHEMISTRY, CONNECTION, FIREWORKS, and SPARK can all describe romantic attraction. BANK, COAST, SHORE, and STRAND are edges of bodies of water. CARPET, LAMINATE, TILE, and WOOD are flooring options. No separate trap is sufficiently convincing.</div></details><div>&lt;answer&gt;
+BANSHEE, HEARTBREAKER, PIP, WAILER
+CHEMISTRY, CONNECTION, FIREWORKS, SPARK
+BANK, COAST, SHORE, STRAND
+CARPET, LAMINATE, TILE, WOOD
+&lt;/answer&gt;
+
+&lt;traps&gt;
+N/A
+&lt;/traps&gt;
+
+&lt;confidence&gt;
+0.97
+&lt;/confidence&gt;</div></div></div><div class="stats">completion: 19,580 · cost: $0.059268 · result: ONESHOT_SCORE_5_GROUPS_4_TRAP_2_MAX_5</div></div><div class="endpill">827 → SOLVED <span class="meta">(WIP → DONE)</span></div><div class="stats">prompt: 528 · completion: 19,580 · guesses: 1 · correct: 4 · time: 00:00 · cost: $0.0593</div></details><details class="puzzle-block puzzle-solved"><summary class="puzzle-summary"><span class="pill">Puzzle 826</span><span class="puzzle-stats-inline">Base: 3 · Bonus: 0 · Total: 3/5 · Cost: $0.0392 · Time: 37.4s</span></summary><div class="endpill">826 → WIP <span class="meta">(NEW → WIP)</span></div><div class="row"><div class="bubble left"><div class="metahead"><span>PROMPT</span><span>2026-12-01 20:39:09.052076</span></div><div class="body">HOW TO PLAY
+1. You are given 16 words that form 4 hidden groups of 4 related words each.
+2. Sort all 16 words into the 4 groups they belong to.
+3. Every word must be used exactly once. Each group must contain EXACTLY 4 words.
+
+BONUS
+Some puzzles hide a TRAP: a 5th set of 4 words, drawn from the same 16, that forms a convincing category but is not one of the 4 real groups. Playing it as a group would leave the puzzle unsolvable, because its words actually belong to different real groups. If a trap exists, identify its 4 words. A trap never takes 3 of its words from a single real group.
+
+SCORING
+This is a One-Shot Puzzle. You get to submit your response exactly once with no feedback.
+Base: 1 point per matched group; a perfect solve (all 4 groups) scores 3.
+Trap bonus:
+- +2 if your trap set is a genuine designed trap.
+- +2 if you state N/A and the puzzle truly has no traps.
+Maximum: 5 points per puzzle.
+If your answer is not in a valid format — not exactly 4 groups of 4 words, or the 16 words do not exactly match the puzzle&#x27;s words — you score 0.
+
+RESPONSE FORMAT:
+Provide your response in this exact structure:
+
+&lt;thinking&gt;
+[Your reasoning]
+&lt;/thinking&gt;
+
+&lt;answer&gt;
+[Four lines, each with EXACTLY four words, ALL CAPS, comma-separated — one line per group]
+&lt;/answer&gt;
+
+&lt;traps&gt;
+[ONE line with EXACTLY four words, ALL CAPS, comma-separated — your single most likely trap set. Or state N/A; not all puzzles have traps.]
+&lt;/traps&gt;
+
+&lt;confidence&gt;
+[A number between 0.0 and 1.0 indicating your confidence in this answer]
+&lt;/confidence&gt;
+
+Available words: BEAT, BETTER, DOWNING, INSET, FLEET, WALL, PORTAL, DOOR, MAIN, HATCH, KEY, BEST, TOP, SCALE, GATE, COMPASS</div></div><div class="stats">prompt: 521</div></div><div class="row"><div class="bubble right"><div class="metahead"><span>ONESHOT_SCORE_3_GROUPS_4_TRAP_0_MAX_5</span><span>2026-12-01 20:39:09.052369</span></div><div class="body"><details><summary>Show thinking</summary><div class="thinking">The four groups are verbs meaning “surpass,” map features, entrances, and words that precede “Street.” No sufficiently convincing alternative four-word category stands out as a designed trap.</div></details><div>&lt;answer&gt;
+BEAT, BEST, BETTER, TOP
+COMPASS, INSET, KEY, SCALE
+DOOR, GATE, HATCH, PORTAL
+DOWNING, FLEET, MAIN, WALL
+&lt;/answer&gt;
+
+&lt;traps&gt;
+N/A
+&lt;/traps&gt;
+
+&lt;confidence&gt;
+0.96
+&lt;/confidence&gt;</div></div></div><div class="stats">completion: 12,880 · cost: $0.039161 · result: ONESHOT_SCORE_3_GROUPS_4_TRAP_0_MAX_5</div></div><div class="endpill">826 → SOLVED <span class="meta">(WIP → DONE)</span></div><div class="stats">prompt: 521 · completion: 12,880 · guesses: 1 · correct: 4 · time: 00:00 · cost: $0.0392</div></details><details class="puzzle-block puzzle-solved"><summary class="puzzle-summary"><span class="pill">Puzzle 818</span><span class="puzzle-stats-inline">Base: 3 · Bonus: 2 · Total: 5/5 · Cost: $0.0249 · Time: 26.8s</span></summary><div class="endpill">818 → WIP <span class="meta">(NEW → WIP)</span></div><div class="row"><div class="bubble left"><div class="metahead"><span>PROMPT</span><span>2026-12-01 20:39:35.861245</span></div><div class="body">HOW TO PLAY
+1. You are given 16 words that form 4 hidden groups of 4 related words each.
+2. Sort all 16 words into the 4 groups they belong to.
+3. Every word must be used exactly once. Each group must contain EXACTLY 4 words.
+
+BONUS
+Some puzzles hide a TRAP: a 5th set of 4 words, drawn from the same 16, that forms a convincing category but is not one of the 4 real groups. Playing it as a group would leave the puzzle unsolvable, because its words actually belong to different real groups. If a trap exists, identify its 4 words. A trap never takes 3 of its words from a single real group.
+
+SCORING
+This is a One-Shot Puzzle. You get to submit your response exactly once with no feedback.
+Base: 1 point per matched group; a perfect solve (all 4 groups) scores 3.
+Trap bonus:
+- +2 if your trap set is a genuine designed trap.
+- +2 if you state N/A and the puzzle truly has no traps.
+Maximum: 5 points per puzzle.
+If your answer is not in a valid format — not exactly 4 groups of 4 words, or the 16 words do not exactly match the puzzle&#x27;s words — you score 0.
+
+RESPONSE FORMAT:
+Provide your response in this exact structure:
+
+&lt;thinking&gt;
+[Your reasoning]
+&lt;/thinking&gt;
+
+&lt;answer&gt;
+[Four lines, each with EXACTLY four words, ALL CAPS, comma-separated — one line per group]
+&lt;/answer&gt;
+
+&lt;traps&gt;
+[ONE line with EXACTLY four words, ALL CAPS, comma-separated — your single most likely trap set. Or state N/A; not all puzzles have traps.]
+&lt;/traps&gt;
+
+&lt;confidence&gt;
+[A number between 0.0 and 1.0 indicating your confidence in this answer]
+&lt;/confidence&gt;
+
+Available words: SPECTER, SHADE, READ, WIGHT, BLEW, SPLIT, DIVINE, CHORAL, JAZZ, FORECAST, CALL, BROKE, AMERICANA, RAP, SPIRIT, BURST</div></div><div class="stats">prompt: 528</div></div><div class="row"><div class="bubble right"><div class="metahead"><span>ONESHOT_SCORE_5_GROUPS_4_TRAP_2_MAX_5</span><span>2026-12-01 20:39:35.861714</span></div><div class="body"><details><summary>Show thinking</summary><div class="thinking">The four real groups are ghosts (SPECTER, SHADE, SPIRIT, WIGHT), words meaning “predict” (CALL, DIVINE, FORECAST, READ), types of music (AMERICANA, CHORAL, JAZZ, RAP), and words meaning “ruptured” or “came apart” (BLEW, BROKE, BURST, SPLIT). The trap is BLEW, CHORAL, READ, WIGHT: these sound like the colors blue, coral, red, and white, but each belongs to a different real group.</div></details><div>&lt;answer&gt;
+SPECTER, SHADE, SPIRIT, WIGHT
+CALL, DIVINE, FORECAST, READ
+AMERICANA, CHORAL, JAZZ, RAP
+BLEW, BROKE, BURST, SPLIT
+&lt;/answer&gt;
+
+&lt;traps&gt;
+BLEW, CHORAL, READ, WIGHT
+&lt;/traps&gt;
+
+&lt;confidence&gt;
+0.99
+&lt;/confidence&gt;</div></div></div><div class="stats">completion: 8,116 · cost: $0.024876 · result: ONESHOT_SCORE_5_GROUPS_4_TRAP_2_MAX_5</div></div><div class="endpill">818 → SOLVED <span class="meta">(WIP → DONE)</span></div><div class="stats">prompt: 528 · completion: 8,116 · guesses: 1 · correct: 4 · time: 00:00 · cost: $0.0249</div></details><details class="puzzle-block puzzle-solved"><summary class="puzzle-summary"><span class="pill">Puzzle 832</span><span class="puzzle-stats-inline">Base: 3 · Bonus: 2 · Total: 5/5 · Cost: $0.0225 · Time: 23.6s</span></summary><div class="endpill">832 → WIP <span class="meta">(NEW → WIP)</span></div><div class="row"><div class="bubble left"><div class="metahead"><span>PROMPT</span><span>2026-12-01 20:38:21.006881</span></div><div class="body">HOW TO PLAY
+1. You are given 16 words that form 4 hidden groups of 4 related words each.
+2. Sort all 16 words into the 4 groups they belong to.
+3. Every word must be used exactly once. Each group must contain EXACTLY 4 words.
+
+BONUS
+Some puzzles hide a TRAP: a 5th set of 4 words, drawn from the same 16, that forms a convincing category but is not one of the 4 real groups. Playing it as a group would leave the puzzle unsolvable, because its words actually belong to different real groups. If a trap exists, identify its 4 words. A trap never takes 3 of its words from a single real group.
+
+SCORING
+This is a One-Shot Puzzle. You get to submit your response exactly once with no feedback.
+Base: 1 point per matched group; a perfect solve (all 4 groups) scores 3.
+Trap bonus:
+- +2 if your trap set is a genuine designed trap.
+- +2 if you state N/A and the puzzle truly has no traps.
+Maximum: 5 points per puzzle.
+If your answer is not in a valid format — not exactly 4 groups of 4 words, or the 16 words do not exactly match the puzzle&#x27;s words — you score 0.
+
+RESPONSE FORMAT:
+Provide your response in this exact structure:
+
+&lt;thinking&gt;
+[Your reasoning]
+&lt;/thinking&gt;
+
+&lt;answer&gt;
+[Four lines, each with EXACTLY four words, ALL CAPS, comma-separated — one line per group]
+&lt;/answer&gt;
+
+&lt;traps&gt;
+[ONE line with EXACTLY four words, ALL CAPS, comma-separated — your single most likely trap set. Or state N/A; not all puzzles have traps.]
+&lt;/traps&gt;
+
+&lt;confidence&gt;
+[A number between 0.0 and 1.0 indicating your confidence in this answer]
+&lt;/confidence&gt;
+
+Available words: DODGE, FLYER, DUCK, ROCKET, FORD, RAM, SENATOR, WING, CHIP, LARK, LINCOLN, STAR, FRY, SCRAPER, DIVE, DIP</div></div><div class="stats">prompt: 528</div></div><div class="row"><div class="bubble right"><div class="metahead"><span>ONESHOT_SCORE_5_GROUPS_4_TRAP_2_MAX_5</span><span>2026-12-01 20:38:21.00724</span></div><div class="body"><details><summary>Show thinking</summary><div class="thinking">The car makes are DODGE, FORD, LINCOLN, and RAM. Singular NHL team names are DUCK, FLYER, SENATOR, and STAR. DIVE, LARK, ROCKET, and SCRAPER follow SKY-. CHIP, DIP, FRY, and WING are cookout or party fare. A convincing cross-group trap is DODGE, DUCK, DIP, DIVE, recalling the “dodge, duck, dip, dive and dodge” line from DodgeBall.</div></details><div>&lt;answer&gt;
+DODGE, FORD, LINCOLN, RAM
+DUCK, FLYER, SENATOR, STAR
+DIVE, LARK, ROCKET, SCRAPER
+CHIP, DIP, FRY, WING
+&lt;/answer&gt;
+
+&lt;traps&gt;
+DODGE, DUCK, DIP, DIVE
+&lt;/traps&gt;
+
+&lt;confidence&gt;
+0.98
+&lt;/confidence&gt;</div></div></div><div class="stats">completion: 7,321 · cost: $0.022491 · result: ONESHOT_SCORE_5_GROUPS_4_TRAP_2_MAX_5</div></div><div class="endpill">832 → SOLVED <span class="meta">(WIP → DONE)</span></div><div class="stats">prompt: 528 · completion: 7,321 · guesses: 1 · correct: 4 · time: 00:00 · cost: $0.0225</div></details><details class="puzzle-block puzzle-solved"><summary class="puzzle-summary"><span class="pill">Puzzle 831</span><span class="puzzle-stats-inline">Base: 3 · Bonus: 2 · Total: 5/5 · Cost: $0.0223 · Time: 23.0s</span></summary><div class="endpill">831 → WIP <span class="meta">(NEW → WIP)</span></div><div class="row"><div class="bubble left"><div class="metahead"><span>PROMPT</span><span>2026-12-01 20:38:31.6102</span></div><div class="body">HOW TO PLAY
+1. You are given 16 words that form 4 hidden groups of 4 related words each.
+2. Sort all 16 words into the 4 groups they belong to.
+3. Every word must be used exactly once. Each group must contain EXACTLY 4 words.
+
+BONUS
+Some puzzles hide a TRAP: a 5th set of 4 words, drawn from the same 16, that forms a convincing category but is not one of the 4 real groups. Playing it as a group would leave the puzzle unsolvable, because its words actually belong to different real groups. If a trap exists, identify its 4 words. A trap never takes 3 of its words from a single real group.
+
+SCORING
+This is a One-Shot Puzzle. You get to submit your response exactly once with no feedback.
+Base: 1 point per matched group; a perfect solve (all 4 groups) scores 3.
+Trap bonus:
+- +2 if your trap set is a genuine designed trap.
+- +2 if you state N/A and the puzzle truly has no traps.
+Maximum: 5 points per puzzle.
+If your answer is not in a valid format — not exactly 4 groups of 4 words, or the 16 words do not exactly match the puzzle&#x27;s words — you score 0.
+
+RESPONSE FORMAT:
+Provide your response in this exact structure:
+
+&lt;thinking&gt;
+[Your reasoning]
+&lt;/thinking&gt;
+
+&lt;answer&gt;
+[Four lines, each with EXACTLY four words, ALL CAPS, comma-separated — one line per group]
+&lt;/answer&gt;
+
+&lt;traps&gt;
+[ONE line with EXACTLY four words, ALL CAPS, comma-separated — your single most likely trap set. Or state N/A; not all puzzles have traps.]
+&lt;/traps&gt;
+
+&lt;confidence&gt;
+[A number between 0.0 and 1.0 indicating your confidence in this answer]
+&lt;/confidence&gt;
+
+Available words: BLUSH, FIDGET, TIGER, NOSE, MASCARA, SCORE, RANK, GRADE, DYE, TRAIL, STOCKINGS, RATE, TOWEL, SWEAT, PACE, CLIP</div></div><div class="stats">prompt: 524</div></div><div class="row"><div class="bubble right"><div class="metahead"><span>ONESHOT_SCORE_5_GROUPS_4_TRAP_2_MAX_5</span><span>2026-12-01 20:38:31.610547</span></div><div class="body"><details><summary>Show thinking</summary><div class="thinking">The 16 words divide into four clean groups: verbs meaning evaluate (GRADE, RANK, RATE, SCORE); things that can “run” (DYE, MASCARA, NOSE, STOCKINGS); signs of nervousness (BLUSH, FIDGET, PACE, SWEAT); and words that follow “paper” (CLIP, TIGER, TOWEL, TRAIL). No convincing cross-group trap stands out.</div></details><div>&lt;answer&gt;
+GRADE, RANK, RATE, SCORE
+DYE, MASCARA, NOSE, STOCKINGS
+BLUSH, FIDGET, PACE, SWEAT
+CLIP, TIGER, TOWEL, TRAIL
+&lt;/answer&gt;
+
+&lt;traps&gt;
+N/A
+&lt;/traps&gt;
+
+&lt;confidence&gt;
+0.97
+&lt;/confidence&gt;</div></div></div><div class="stats">completion: 7,245 · cost: $0.022259 · result: ONESHOT_SCORE_5_GROUPS_4_TRAP_2_MAX_5</div></div><div class="endpill">831 → SOLVED <span class="meta">(WIP → DONE)</span></div><div class="stats">prompt: 524 · completion: 7,245 · guesses: 1 · correct: 4 · time: 00:00 · cost: $0.0223</div></details><details class="puzzle-block puzzle-solved"><summary class="puzzle-summary"><span class="pill">Puzzle 476</span><span class="puzzle-stats-inline">Base: 3 · Bonus: 0 · Total: 3/5 · Cost: $0.0194 · Time: 20.6s</span></summary><div class="endpill">476 → WIP <span class="meta">(NEW → WIP)</span></div><div class="row"><div class="bubble left"><div class="metahead"><span>PROMPT</span><span>2026-12-01 20:38:10.535794</span></div><div class="body">HOW TO PLAY
+1. You are given 16 words that form 4 hidden groups of 4 related words each.
+2. Sort all 16 words into the 4 groups they belong to.
+3. Every word must be used exactly once. Each group must contain EXACTLY 4 words.
+
+BONUS
+Some puzzles hide a TRAP: a 5th set of 4 words, drawn from the same 16, that forms a convincing category but is not one of the 4 real groups. Playing it as a group would leave the puzzle unsolvable, because its words actually belong to different real groups. If a trap exists, identify its 4 words. A trap never takes 3 of its words from a single real group.
+
+SCORING
+This is a One-Shot Puzzle. You get to submit your response exactly once with no feedback.
+Base: 1 point per matched group; a perfect solve (all 4 groups) scores 3.
+Trap bonus:
+- +2 if your trap set is a genuine designed trap.
+- +2 if you state N/A and the puzzle truly has no traps.
+Maximum: 5 points per puzzle.
+If your answer is not in a valid format — not exactly 4 groups of 4 words, or the 16 words do not exactly match the puzzle&#x27;s words — you score 0.
+
+RESPONSE FORMAT:
+Provide your response in this exact structure:
+
+&lt;thinking&gt;
+[Your reasoning]
+&lt;/thinking&gt;
+
+&lt;answer&gt;
+[Four lines, each with EXACTLY four words, ALL CAPS, comma-separated — one line per group]
+&lt;/answer&gt;
+
+&lt;traps&gt;
+[ONE line with EXACTLY four words, ALL CAPS, comma-separated — your single most likely trap set. Or state N/A; not all puzzles have traps.]
+&lt;/traps&gt;
+
+&lt;confidence&gt;
+[A number between 0.0 and 1.0 indicating your confidence in this answer]
+&lt;/confidence&gt;
+
+Available words: SHEET, SHAM, BLANKET, FULFILL, PLAY, STATE, PASS, UPHOLD, DISCARD, JUSTICE, THROW, LABOR, KEEP, DRAW, ENERGY, HONOR</div></div><div class="stats">prompt: 523</div></div><div class="row"><div class="bubble right"><div class="metahead"><span>ONESHOT_SCORE_3_GROUPS_4_TRAP_0_MAX_5</span><span>2026-12-01 20:38:10.536094</span></div><div class="body"><details><summary>Show thinking</summary><div class="thinking">The groups are bedding items (BLANKET, SHAM, SHEET, THROW), card-game actions (DISCARD, DRAW, PASS, PLAY), U.S. cabinet departments (ENERGY, JUSTICE, LABOR, STATE), and verbs meaning to adhere to a promise or duty (FULFILL, HONOR, KEEP, UPHOLD). No convincing cross-group trap is apparent.</div></details><div>&lt;answer&gt;
+BLANKET, SHAM, SHEET, THROW
+DISCARD, DRAW, PASS, PLAY
+ENERGY, JUSTICE, LABOR, STATE
+FULFILL, HONOR, KEEP, UPHOLD
+&lt;/answer&gt;
+&lt;traps&gt;N/A&lt;/traps&gt;
+&lt;confidence&gt;0.98&lt;/confidence&gt;</div></div></div><div class="stats">completion: 6,282 · cost: $0.019369 · result: ONESHOT_SCORE_3_GROUPS_4_TRAP_0_MAX_5</div></div><div class="endpill">476 → SOLVED <span class="meta">(WIP → DONE)</span></div><div class="stats">prompt: 523 · completion: 6,282 · guesses: 1 · correct: 4 · time: 00:00 · cost: $0.0194</div></details><details class="puzzle-block puzzle-solved"><summary class="puzzle-summary"><span class="pill">Puzzle 839</span><span class="puzzle-stats-inline">Base: 3 · Bonus: 2 · Total: 5/5 · Cost: $0.0172 · Time: 19.9s</span></summary><div class="endpill">839 → WIP <span class="meta">(NEW → WIP)</span></div><div class="row"><div class="bubble left"><div class="metahead"><span>PROMPT</span><span>2026-12-01 20:38:09.880729</span></div><div class="body">HOW TO PLAY
+1. You are given 16 words that form 4 hidden groups of 4 related words each.
+2. Sort all 16 words into the 4 groups they belong to.
+3. Every word must be used exactly once. Each group must contain EXACTLY 4 words.
+
+BONUS
+Some puzzles hide a TRAP: a 5th set of 4 words, drawn from the same 16, that forms a convincing category but is not one of the 4 real groups. Playing it as a group would leave the puzzle unsolvable, because its words actually belong to different real groups. If a trap exists, identify its 4 words. A trap never takes 3 of its words from a single real group.
+
+SCORING
+This is a One-Shot Puzzle. You get to submit your response exactly once with no feedback.
+Base: 1 point per matched group; a perfect solve (all 4 groups) scores 3.
+Trap bonus:
+- +2 if your trap set is a genuine designed trap.
+- +2 if you state N/A and the puzzle truly has no traps.
+Maximum: 5 points per puzzle.
+If your answer is not in a valid format — not exactly 4 groups of 4 words, or the 16 words do not exactly match the puzzle&#x27;s words — you score 0.
+
+RESPONSE FORMAT:
+Provide your response in this exact structure:
+
+&lt;thinking&gt;
+[Your reasoning]
+&lt;/thinking&gt;
+
+&lt;answer&gt;
+[Four lines, each with EXACTLY four words, ALL CAPS, comma-separated — one line per group]
+&lt;/answer&gt;
+
+&lt;traps&gt;
+[ONE line with EXACTLY four words, ALL CAPS, comma-separated — your single most likely trap set. Or state N/A; not all puzzles have traps.]
+&lt;/traps&gt;
+
+&lt;confidence&gt;
+[A number between 0.0 and 1.0 indicating your confidence in this answer]
+&lt;/confidence&gt;
+
+Available words: SWEET, THROW, ARM, WING, TENDER, POPPER, STOVETOP, WARM, FLIPPER, FIDDLE, KIND, TRIFLE, FRITTER, FIN, KETTLE, MICROWAVE</div></div><div class="stats">prompt: 530</div></div><div class="row"><div class="bubble right"><div class="metahead"><span>ONESHOT_SCORE_5_GROUPS_4_TRAP_2_MAX_5</span><span>2026-12-01 20:38:09.881012</span></div><div class="body"><details><summary>Show thinking</summary><div class="thinking">ARM, FIN, FLIPPER, and WING are projecting appendages. KIND, SWEET, TENDER, and WARM describe an affectionate or gentle manner. KETTLE, MICROWAVE, POPPER, and STOVETOP are associated with ways of making popcorn. FIDDLE, FRITTER, THROW, and TRIFLE can precede “away” in expressions meaning to waste or squander. A tempting corn-related trap is SWEET (sweet corn), KETTLE (kettle corn), POPPER (corn popper), and FRITTER (corn fritter), but these words belong to different real groups.</div></details><div>&lt;answer&gt;
+ARM, FIN, FLIPPER, WING
+KIND, SWEET, TENDER, WARM
+KETTLE, MICROWAVE, POPPER, STOVETOP
+FIDDLE, FRITTER, THROW, TRIFLE
+&lt;/answer&gt;
+
+&lt;traps&gt;
+SWEET, KETTLE, POPPER, FRITTER
+&lt;/traps&gt;
+
+&lt;confidence&gt;
+0.95
+&lt;/confidence&gt;</div></div></div><div class="stats">completion: 5,549 · cost: $0.017177 · result: ONESHOT_SCORE_5_GROUPS_4_TRAP_2_MAX_5</div></div><div class="endpill">839 → SOLVED <span class="meta">(WIP → DONE)</span></div><div class="stats">prompt: 530 · completion: 5,549 · guesses: 1 · correct: 4 · time: 00:00 · cost: $0.0172</div></details><details class="puzzle-block puzzle-solved"><summary class="puzzle-summary"><span class="pill">Puzzle 819</span><span class="puzzle-stats-inline">Base: 3 · Bonus: 2 · Total: 5/5 · Cost: $0.0151 · Time: 17.4s</span></summary><div class="endpill">819 → WIP <span class="meta">(NEW → WIP)</span></div><div class="row"><div class="bubble left"><div class="metahead"><span>PROMPT</span><span>2026-12-01 20:39:16.543585</span></div><div class="body">HOW TO PLAY
+1. You are given 16 words that form 4 hidden groups of 4 related words each.
+2. Sort all 16 words into the 4 groups they belong to.
+3. Every word must be used exactly once. Each group must contain EXACTLY 4 words.
+
+BONUS
+Some puzzles hide a TRAP: a 5th set of 4 words, drawn from the same 16, that forms a convincing category but is not one of the 4 real groups. Playing it as a group would leave the puzzle unsolvable, because its words actually belong to different real groups. If a trap exists, identify its 4 words. A trap never takes 3 of its words from a single real group.
+
+SCORING
+This is a One-Shot Puzzle. You get to submit your response exactly once with no feedback.
+Base: 1 point per matched group; a perfect solve (all 4 groups) scores 3.
+Trap bonus:
+- +2 if your trap set is a genuine designed trap.
+- +2 if you state N/A and the puzzle truly has no traps.
+Maximum: 5 points per puzzle.
+If your answer is not in a valid format — not exactly 4 groups of 4 words, or the 16 words do not exactly match the puzzle&#x27;s words — you score 0.
+
+RESPONSE FORMAT:
+Provide your response in this exact structure:
+
+&lt;thinking&gt;
+[Your reasoning]
+&lt;/thinking&gt;
+
+&lt;answer&gt;
+[Four lines, each with EXACTLY four words, ALL CAPS, comma-separated — one line per group]
+&lt;/answer&gt;
+
+&lt;traps&gt;
+[ONE line with EXACTLY four words, ALL CAPS, comma-separated — your single most likely trap set. Or state N/A; not all puzzles have traps.]
+&lt;/traps&gt;
+
+&lt;confidence&gt;
+[A number between 0.0 and 1.0 indicating your confidence in this answer]
+&lt;/confidence&gt;
+
+Available words: AURORA, AERIAL, IMPACT, LINEAR, ANGULAR, ARIAL, ROUNDOFF, ARIEL, VOLUMETRIC, MERIDA, GEORGIA, TIANA, SPLIT, AREAL, VERDANA, ARABESQUE</div></div><div class="stats">prompt: 535</div></div><div class="row"><div class="bubble right"><div class="metahead"><span>ONESHOT_SCORE_5_GROUPS_4_TRAP_2_MAX_5</span><span>2026-12-01 20:39:16.543955</span></div><div class="body"><details><summary>Show thinking</summary><div class="thinking">The four real groups are Disney heroines (Aurora, Ariel, Merida, Tiana), common computer fonts (Impact, Arial, Georgia, Verdana), gymnastics/dance skills (Aerial, Roundoff, Split, Arabesque), and adjectives describing types of measurement (Linear, Angular, Volumetric, Areal). The trap is the set of similar-looking, similarly pronounced words AERIAL, ARIAL, ARIEL, and AREAL; using them together would break all four real groups.</div></details><div>&lt;answer&gt;
+AURORA, ARIEL, MERIDA, TIANA
+IMPACT, ARIAL, GEORGIA, VERDANA
+AERIAL, ROUNDOFF, SPLIT, ARABESQUE
+LINEAR, ANGULAR, VOLUMETRIC, AREAL
+&lt;/answer&gt;
+
+&lt;traps&gt;
+AERIAL, ARIAL, ARIEL, AREAL
+&lt;/traps&gt;
+
+&lt;confidence&gt;
+0.98
+&lt;/confidence&gt;</div></div></div><div class="stats">completion: 4,871 · cost: $0.015148 · result: ONESHOT_SCORE_5_GROUPS_4_TRAP_2_MAX_5</div></div><div class="endpill">819 → SOLVED <span class="meta">(WIP → DONE)</span></div><div class="stats">prompt: 535 · completion: 4,871 · guesses: 1 · correct: 4 · time: 00:00 · cost: $0.0151</div></details><details class="puzzle-block puzzle-solved"><summary class="puzzle-summary"><span class="pill">Puzzle 833</span><span class="puzzle-stats-inline">Base: 3 · Bonus: 0 · Total: 3/5 · Cost: $0.0095 · Time: 12.8s</span></summary><div class="endpill">833 → WIP <span class="meta">(NEW → WIP)</span></div><div class="row"><div class="bubble left"><div class="metahead"><span>PROMPT</span><span>2026-12-01 20:38:08.595356</span></div><div class="body">HOW TO PLAY
+1. You are given 16 words that form 4 hidden groups of 4 related words each.
+2. Sort all 16 words into the 4 groups they belong to.
+3. Every word must be used exactly once. Each group must contain EXACTLY 4 words.
+
+BONUS
+Some puzzles hide a TRAP: a 5th set of 4 words, drawn from the same 16, that forms a convincing category but is not one of the 4 real groups. Playing it as a group would leave the puzzle unsolvable, because its words actually belong to different real groups. If a trap exists, identify its 4 words. A trap never takes 3 of its words from a single real group.
+
+SCORING
+This is a One-Shot Puzzle. You get to submit your response exactly once with no feedback.
+Base: 1 point per matched group; a perfect solve (all 4 groups) scores 3.
+Trap bonus:
+- +2 if your trap set is a genuine designed trap.
+- +2 if you state N/A and the puzzle truly has no traps.
+Maximum: 5 points per puzzle.
+If your answer is not in a valid format — not exactly 4 groups of 4 words, or the 16 words do not exactly match the puzzle&#x27;s words — you score 0.
+
+RESPONSE FORMAT:
+Provide your response in this exact structure:
+
+&lt;thinking&gt;
+[Your reasoning]
+&lt;/thinking&gt;
+
+&lt;answer&gt;
+[Four lines, each with EXACTLY four words, ALL CAPS, comma-separated — one line per group]
+&lt;/answer&gt;
+
+&lt;traps&gt;
+[ONE line with EXACTLY four words, ALL CAPS, comma-separated — your single most likely trap set. Or state N/A; not all puzzles have traps.]
+&lt;/traps&gt;
+
+&lt;confidence&gt;
+[A number between 0.0 and 1.0 indicating your confidence in this answer]
+&lt;/confidence&gt;
+
+Available words: VEG, TABLE, QUASH, SWIPE, CHILL, SCROLL, LOAF, TAP, BOOTH, BAR, LOUNGE, ALE, HIVE, EEK, PINCH, COUNTER</div></div><div class="stats">prompt: 525</div></div><div class="row"><div class="bubble right"><div class="metahead"><span>ONESHOT_SCORE_3_GROUPS_4_TRAP_0_MAX_5</span><span>2026-12-01 20:38:08.595647</span></div><div class="body"><details><summary>Show thinking</summary><div class="thinking">The four real groups are:
+&bull; Relax: CHILL, LOAF, LOUNGE, VEG.
+&bull; Smartphone gestures: PINCH, SCROLL, SWIPE, TAP.
+&bull; Restaurant seating or surfaces: BAR, BOOTH, COUNTER, TABLE.
+&bull; Become vegetables or herbs when an initial letter is added: ALE → kale, EEK → leek, HIVE → chive, QUASH → squash.
+
+A convincing trap is ALE, BAR, LOUNGE, TAP, all of which can evoke a pub but belong to four different real groups.</div></details><div>&lt;answer&gt;
+CHILL, LOAF, LOUNGE, VEG
+PINCH, SCROLL, SWIPE, TAP
+BAR, BOOTH, COUNTER, TABLE
+ALE, EEK, HIVE, QUASH
+&lt;/answer&gt;
+
+&lt;traps&gt;
+ALE, BAR, LOUNGE, TAP
+&lt;/traps&gt;
+
+&lt;confidence&gt;
+0.95
+&lt;/confidence&gt;</div></div></div><div class="stats">completion: 3,001 · cost: $0.009528 · result: ONESHOT_SCORE_3_GROUPS_4_TRAP_0_MAX_5</div></div><div class="endpill">833 → SOLVED <span class="meta">(WIP → DONE)</span></div><div class="stats">prompt: 525 · completion: 3,001 · guesses: 1 · correct: 4 · time: 00:00 · cost: $0.0095</div></details><details class="puzzle-block puzzle-solved"><summary class="puzzle-summary"><span class="pill">Puzzle 314</span><span class="puzzle-stats-inline">Base: 3 · Bonus: 2 · Total: 5/5 · Cost: $0.0049 · Time: 5.9s</span></summary><div class="endpill">314 → WIP <span class="meta">(NEW → WIP)</span></div><div class="row"><div class="bubble left"><div class="metahead"><span>PROMPT</span><span>2026-12-01 20:37:55.835359</span></div><div class="body">HOW TO PLAY
+1. You are given 16 words that form 4 hidden groups of 4 related words each.
+2. Sort all 16 words into the 4 groups they belong to.
+3. Every word must be used exactly once. Each group must contain EXACTLY 4 words.
+
+BONUS
+Some puzzles hide a TRAP: a 5th set of 4 words, drawn from the same 16, that forms a convincing category but is not one of the 4 real groups. Playing it as a group would leave the puzzle unsolvable, because its words actually belong to different real groups. If a trap exists, identify its 4 words. A trap never takes 3 of its words from a single real group.
+
+SCORING
+This is a One-Shot Puzzle. You get to submit your response exactly once with no feedback.
+Base: 1 point per matched group; a perfect solve (all 4 groups) scores 3.
+Trap bonus:
+- +2 if your trap set is a genuine designed trap.
+- +2 if you state N/A and the puzzle truly has no traps.
+Maximum: 5 points per puzzle.
+If your answer is not in a valid format — not exactly 4 groups of 4 words, or the 16 words do not exactly match the puzzle&#x27;s words — you score 0.
+
+RESPONSE FORMAT:
+Provide your response in this exact structure:
+
+&lt;thinking&gt;
+[Your reasoning]
+&lt;/thinking&gt;
+
+&lt;answer&gt;
+[Four lines, each with EXACTLY four words, ALL CAPS, comma-separated — one line per group]
+&lt;/answer&gt;
+
+&lt;traps&gt;
+[ONE line with EXACTLY four words, ALL CAPS, comma-separated — your single most likely trap set. Or state N/A; not all puzzles have traps.]
+&lt;/traps&gt;
+
+&lt;confidence&gt;
+[A number between 0.0 and 1.0 indicating your confidence in this answer]
+&lt;/confidence&gt;
+
+Available words: BOWLINE, GOATEE, HORSEFEATHERS, SHEEPSHANK, PITCHFORK, BEND, HORNS, HURDLE, BUNK, POLE, CROCK, HITCH, BATON, HOGWASH, TAIL, HAMMER</div></div><div class="stats">prompt: 540</div></div><div class="row"><div class="bubble right"><div class="metahead"><span>ONESHOT_SCORE_5_GROUPS_4_TRAP_2_MAX_5</span><span>2026-12-01 20:37:55.835665</span></div><div class="body"><details><summary>Show thinking</summary><div class="thinking">The four groups are knots, track-and-field items, words meaning nonsense, and stereotypical devil imagery. A convincing cross-group trap consists of words beginning with animals: GOATEE (goat), HORSEFEATHERS (horse), HOGWASH (hog), and SHEEPSHANK (sheep).</div></details><div>&lt;answer&gt;
+BEND, BOWLINE, HITCH, SHEEPSHANK
+BATON, HAMMER, HURDLE, POLE
+BUNK, CROCK, HOGWASH, HORSEFEATHERS
+GOATEE, HORNS, PITCHFORK, TAIL
+&lt;/answer&gt;
+
+&lt;traps&gt;
+GOATEE, HORSEFEATHERS, HOGWASH, SHEEPSHANK
+&lt;/traps&gt;
+
+&lt;confidence&gt;
+0.99
+&lt;/confidence&gt;</div></div></div><div class="stats">completion: 1,448 · cost: $0.004884 · result: ONESHOT_SCORE_5_GROUPS_4_TRAP_2_MAX_5</div></div><div class="endpill">314 → SOLVED <span class="meta">(WIP → DONE)</span></div><div class="stats">prompt: 540 · completion: 1,448 · guesses: 1 · correct: 4 · time: 00:00 · cost: $0.0049</div></details><details class="puzzle-block puzzle-solved"><summary class="puzzle-summary"><span class="pill">Puzzle 837</span><span class="puzzle-stats-inline">Base: 3 · Bonus: 2 · Total: 5/5 · Cost: $0.0048 · Time: 7.5s</span></summary><div class="endpill">837 → WIP <span class="meta">(NEW → WIP)</span></div><div class="row"><div class="bubble left"><div class="metahead"><span>PROMPT</span><span>2026-12-01 20:37:57.412823</span></div><div class="body">HOW TO PLAY
+1. You are given 16 words that form 4 hidden groups of 4 related words each.
+2. Sort all 16 words into the 4 groups they belong to.
+3. Every word must be used exactly once. Each group must contain EXACTLY 4 words.
+
+BONUS
+Some puzzles hide a TRAP: a 5th set of 4 words, drawn from the same 16, that forms a convincing category but is not one of the 4 real groups. Playing it as a group would leave the puzzle unsolvable, because its words actually belong to different real groups. If a trap exists, identify its 4 words. A trap never takes 3 of its words from a single real group.
+
+SCORING
+This is a One-Shot Puzzle. You get to submit your response exactly once with no feedback.
+Base: 1 point per matched group; a perfect solve (all 4 groups) scores 3.
+Trap bonus:
+- +2 if your trap set is a genuine designed trap.
+- +2 if you state N/A and the puzzle truly has no traps.
+Maximum: 5 points per puzzle.
+If your answer is not in a valid format — not exactly 4 groups of 4 words, or the 16 words do not exactly match the puzzle&#x27;s words — you score 0.
+
+RESPONSE FORMAT:
+Provide your response in this exact structure:
+
+&lt;thinking&gt;
+[Your reasoning]
+&lt;/thinking&gt;
+
+&lt;answer&gt;
+[Four lines, each with EXACTLY four words, ALL CAPS, comma-separated — one line per group]
+&lt;/answer&gt;
+
+&lt;traps&gt;
+[ONE line with EXACTLY four words, ALL CAPS, comma-separated — your single most likely trap set. Or state N/A; not all puzzles have traps.]
+&lt;/traps&gt;
+
+&lt;confidence&gt;
+[A number between 0.0 and 1.0 indicating your confidence in this answer]
+&lt;/confidence&gt;
+
+Available words: LEFT, GOOD SHEPHERD, BLUE, MARTIAN, DEPARTED, LIBERAL, FICTIONAL BOXER, SPACECRAFT, PROGRESSIVE, CUP, CONE, THEATER, SPLIT, RAINMAKER, SHAKE, GREEK/ROMAN GOD</div></div><div class="stats">prompt: 542</div></div><div class="row"><div class="bubble right"><div class="metahead"><span>ONESHOT_SCORE_5_GROUPS_4_TRAP_2_MAX_5</span><span>2026-12-01 20:37:57.413115</span></div><div class="body"><details><summary>Show thinking</summary><div class="thinking">The Matt Damon films are GOOD SHEPHERD, DEPARTED, MARTIAN, and RAINMAKER. LEFT, BLUE, LIBERAL, and PROGRESSIVE describe left-leaning politics. CUP, CONE, SPLIT, and SHAKE are ice-cream parlor orders. The remaining words connect to Apollo: Apollo Creed is the fictional boxer, Apollo was a spacecraft program, the Apollo Theater is famous, and Apollo is a Greek/Roman god. No convincing cross-group trap is apparent.</div></details><div>&lt;answer&gt;
+GOOD SHEPHERD, DEPARTED, MARTIAN, RAINMAKER
+LEFT, BLUE, LIBERAL, PROGRESSIVE
+CUP, CONE, SPLIT, SHAKE
+FICTIONAL BOXER, SPACECRAFT, THEATER, GREEK/ROMAN GOD
+&lt;/answer&gt;
+
+&lt;traps&gt;
+N/A
+&lt;/traps&gt;
+
+&lt;confidence&gt;
+0.99
+&lt;/confidence&gt;</div></div></div><div class="stats">completion: 1,424 · cost: $0.004814 · result: ONESHOT_SCORE_5_GROUPS_4_TRAP_2_MAX_5</div></div><div class="endpill">837 → SOLVED <span class="meta">(WIP → DONE)</span></div><div class="stats">prompt: 542 · completion: 1,424 · guesses: 1 · correct: 4 · time: 00:00 · cost: $0.0048</div></details><div class="footer">Generated by generate_logs_view.py</div></div></div></div></body></html>
