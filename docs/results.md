@@ -5,7 +5,7 @@ orientation: landscape
 continuous: true
 ---
 
-Latest one-shot runs for 81 models (20 games each, one submission per game, max 100 pts; sorted by points, avg time, cost) · [Classic (multi-turn) leaderboard →](classic.html)
+Latest one-shot runs for 82 models (20 games each, one submission per game, max 100 pts; sorted by points, avg time, cost) · [Classic (multi-turn) leaderboard →](classic.html)
 
 ```table
 {
@@ -779,6 +779,20 @@ Latest one-shot runs for 81 models (20 games each, one submission per game, max 
       "tok_per_game": "12.4k",
       "cost": 0.07,
       "cost_per_game": "$0.004"
+    },
+    {
+      "model": "<a href=\"logs/2026-12-04T16-25-42_qwen4-35b-a3b.html\">qwen/qwen4-35b-a3b</a>",
+      "date": "2026-12-04",
+      "pts": 72,
+      "pts_pct": 0.72,
+      "w": "14",
+      "grp": "62/80",
+      "trap": "24",
+      "inv": "0",
+      "avg_time": "2m37s",
+      "tok_per_game": "19.4k",
+      "cost": 0.13,
+      "cost_per_game": "$0.006"
     },
     {
       "model": "<a href=\"logs/2026-07-22T22-54-59_sonnet-5.html\">anthropic/claude-sonnet-5</a>",
