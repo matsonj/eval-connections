@@ -5,7 +5,7 @@ orientation: landscape
 continuous: true
 ---
 
-Latest one-shot runs for 84 models (20 games each, one submission per game, max 100 pts; sorted by points, avg time, cost) · [Classic (multi-turn) leaderboard →](classic.html)
+Latest one-shot runs for 85 models (20 games each, one submission per game, max 100 pts; sorted by points, avg time, cost) · [Classic (multi-turn) leaderboard →](classic.html)
 
 ```table
 {
@@ -667,6 +667,20 @@ Latest one-shot runs for 84 models (20 games each, one submission per game, max 
       "tok_per_game": "3.9k",
       "cost": 0.31,
       "cost_per_game": "$0.016"
+    },
+    {
+      "model": "<a href=\"logs/2026-12-14T17-16-28_deepseek-v4.1-flash-1214.html\">deepseek/deepseek-v4.1-flash-1214</a>",
+      "date": "2026-12-14",
+      "pts": 76,
+      "pts_pct": 0.76,
+      "w": "20",
+      "grp": "80/80",
+      "trap": "16",
+      "inv": "0",
+      "avg_time": "38s",
+      "tok_per_game": "10.2k",
+      "cost": 0.09,
+      "cost_per_game": "$0.004"
     },
     {
       "model": "<a href=\"logs/2026-07-22T23-26-38_grok-4.5.html\">x-ai/grok-4.5</a>",
